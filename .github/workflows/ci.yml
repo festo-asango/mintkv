@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        go: ["1.22", "1.24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - name: Vet
+        run: go vet ./...
+      - name: Test (race detector)
+        run: go test -race -count=1 ./...
+
+  redis-cli-compat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - run: sudo apt-get update && sudo apt-get install -y redis-tools
+      - run: go build -o mintkv ./cmd/mintkv
+      - name: Official redis-cli against mintkv
+        run: bash scripts/compat.sh
+      - name: redis-benchmark smoke test
+        run: |
+          ./mintkv -addr 127.0.0.1:6400 &
+          sleep 0.5
+          redis-benchmark -p 6400 -t set,get,incr,lpush,lpop -n 20000 -q
