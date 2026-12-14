@@ -12,7 +12,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/sharp-boy799/mintkv/internal/server"
+	"github.com/festo-asango/mintkv/internal/server"
 )
 
 func main() {
