@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sharp-boy799/mintkv/internal/resp"
+	"github.com/festo-asango/mintkv/internal/resp"
 )
 
 // FsyncPolicy mirrors Redis's appendfsync setting.

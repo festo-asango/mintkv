@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/sharp-boy799/mintkv/internal/resp"
-	"github.com/sharp-boy799/mintkv/internal/store"
+	"github.com/festo-asango/mintkv/internal/resp"
+	"github.com/festo-asango/mintkv/internal/store"
 )
 
 type Config struct {

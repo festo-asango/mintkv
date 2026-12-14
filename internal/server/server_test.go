@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sharp-boy799/mintkv/internal/resp"
+	"github.com/festo-asango/mintkv/internal/resp"
 )
 
 // start runs a server on a random port and returns a connected client.
