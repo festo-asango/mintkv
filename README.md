@@ -3,7 +3,7 @@
 **A Redis-compatible in-memory database server in Go: speaks the real Redis protocol, works
 with `redis-cli` and Redis client libraries, persists to disk, and does pub/sub. Standard library only.**
 
-![CI](https://github.com/sharp-boy799/mintkv/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/festo-asango/mintkv/actions/workflows/ci.yml/badge.svg)
 ![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -89,7 +89,7 @@ flowchart LR
 ## Run it
 
 ```bash
-go install github.com/sharp-boy799/mintkv/cmd/mintkv@latest
+go install github.com/festo-asango/mintkv/cmd/mintkv@latest
 mintkv -addr :6380 -aof appendonly.aof -appendfsync everysec
 redis-cli -p 6380 PING
 ```
